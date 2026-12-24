@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import React from 'react'
 
 const Navbar = () => {
   return (
@@ -16,6 +15,10 @@ const Navbar = () => {
             <Link href='/blog'>Blog</Link>
             <Link href='/create'>Create</Link>
         </div>
+      </div>
+      <div className='flex items-center gap-2'>
+<Link href='/auth/sign-up'>Sign Up</Link>
+<Link href='/auth/login'>Login</Link>
       </div>
     </nav>
   )
