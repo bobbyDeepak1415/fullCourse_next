@@ -1,11 +1,19 @@
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import React from 'react'
 
 const SignUpPage = () => {
   return (
-    <div>
-        <h1>Sign up page</h1>
-      
-    </div>
+    <Card>
+      <CardHeader>
+        <CardTitle>Sign Up</CardTitle>
+        <CardDescription>Create an account to get started</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <form>
+          
+        </form>
+      </CardContent>
+    </Card>
   )
 }
 
