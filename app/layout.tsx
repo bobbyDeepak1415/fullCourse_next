@@ -23,24 +23,29 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
+    suppressHydrationWarning
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+
+
+
+      <body className="min-h-full flex flex-col">
+
+
 
 <ThemeProvider attribute="class"
             defaultTheme="system"
             enableSystem
             disableTransitionOnChange>
-
-
-      <body className="min-h-full flex flex-col">
 <main className="max-w-7xl mx-auto w-full px-4 md:px-6 lg:px-8">
         <Navbar/>
 
         {children}
-  </main>        
-        </body>
+  </main>    
+
 </ThemeProvider>
+        </body>
     </html>
   );
 }
