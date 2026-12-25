@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { buttonVariants } from '../ui/button'
 
 const Navbar = () => {
   return (
@@ -17,7 +18,7 @@ const Navbar = () => {
         </div>
       </div>
       <div className='flex items-center gap-2'>
-<Link href='/auth/sign-up'>Sign Up</Link>
+<Link className={buttonVariants()} href='/auth/sign-up'>Sign Up</Link>
 <Link href='/auth/login'>Login</Link>
       </div>
     </nav>
