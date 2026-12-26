@@ -1,6 +1,7 @@
 'use client'
 
 import { signUpSchema } from '@/app/schemas/auth'
+import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
@@ -49,6 +50,16 @@ resolver:zodResolver(signUpSchema),
                 )}
               </Field>
             )}/>
+            <Controller name="password" control={form.control} render={({field,fieldState})=>(
+              <Field>
+                <FieldLabel>Password:</FieldLabel>
+                <Input type='password' placeholder='*****' {...field}/>
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]}/>
+                )}
+              </Field>
+            )}/>
+            <Button>Sign Up</Button>
           </FieldGroup>
           
         </form>
