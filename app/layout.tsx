@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ui/theme-provider";
 import Navbar from "@/components/web/navbar";
+import { ConvexClientProvider } from "@/components/web/ConvexClientProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-
+ 
 
 
       <body className="min-h-full flex flex-col">
@@ -38,13 +39,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             enableSystem
             disableTransitionOnChange>
 <main className="max-w-7xl mx-auto w-full px-4 md:px-6 lg:px-8">
-        {children}
+         <ConvexClientProvider>{children}</ConvexClientProvider>
   </main>    
 
 </ThemeProvider>
         </body>
     </html>
-  );
+  ); 
 }
 
 
