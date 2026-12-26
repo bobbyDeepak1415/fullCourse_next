@@ -21,7 +21,9 @@ resolver:zodResolver(signUpSchema),
     }
   })
 
-
+function onSubmit(){
+console.log("yooo")
+}
 
   return (
     <Card>
@@ -30,12 +32,12 @@ resolver:zodResolver(signUpSchema),
         <CardDescription>Create an account to get started</CardDescription>
       </CardHeader>
       <CardContent>
-        <form>
-          <FieldGroup>
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <FieldGroup className='gap-y-4'>
             <Controller name="name" control={form.control} render={({field,fieldState})=>(
               <Field>
                 <FieldLabel>Full Name:</FieldLabel>
-                <Input placeholder='john doe' {...field}/>
+                <Input aria-invalid={fieldState.invalid} placeholder='john doe' {...field}/>
                 {fieldState.invalid && (
                   <FieldError errors={[fieldState.error]}/>
                 )}
@@ -44,7 +46,7 @@ resolver:zodResolver(signUpSchema),
             <Controller name="email" control={form.control} render={({field,fieldState})=>(
               <Field>
                 <FieldLabel>Email:</FieldLabel>
-                <Input type='email' placeholder='john1996@doe...' {...field}/>
+                <Input aria-invalid={fieldState.invalid} type='email' placeholder='john1996@doe...' {...field}/>
                 {fieldState.invalid && (
                   <FieldError errors={[fieldState.error]}/>
                 )}
@@ -53,13 +55,13 @@ resolver:zodResolver(signUpSchema),
             <Controller name="password" control={form.control} render={({field,fieldState})=>(
               <Field>
                 <FieldLabel>Password:</FieldLabel>
-                <Input type='password' placeholder='*****' {...field}/>
+                <Input aria-invalid={fieldState.invalid} type='password' placeholder='*****' {...field}/>
                 {fieldState.invalid && (
                   <FieldError errors={[fieldState.error]}/>
                 )}
               </Field>
             )}/>
-            <Button>Sign Up</Button>
+            <Button type='submit'>Sign Up</Button>
           </FieldGroup>
           
         </form>
