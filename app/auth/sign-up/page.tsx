@@ -1,3 +1,5 @@
+'use client'
+
 import { signUpSchema } from '@/app/schemas/auth'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
@@ -31,8 +33,17 @@ resolver:zodResolver(signUpSchema),
           <FieldGroup>
             <Controller name="name" control={form.control} render={({field,fieldState})=>(
               <Field>
-                <FieldLabel>Full Name</FieldLabel>
+                <FieldLabel>Full Name:</FieldLabel>
                 <Input placeholder='john doe' {...field}/>
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]}/>
+                )}
+              </Field>
+            )}/>
+            <Controller name="email" control={form.control} render={({field,fieldState})=>(
+              <Field>
+                <FieldLabel>Email:</FieldLabel>
+                <Input type='email' placeholder='john1996@doe...' {...field}/>
                 {fieldState.invalid && (
                   <FieldError errors={[fieldState.error]}/>
                 )}
