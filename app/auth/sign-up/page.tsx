@@ -18,6 +18,8 @@ resolver:zodResolver(signUpSchema),
     }
   })
 
+
+
   return (
     <Card>
       <CardHeader>
@@ -45,4 +47,8 @@ resolver:zodResolver(signUpSchema),
 }
 
 export default SignUpPage
- 
+
+
+
+
+
