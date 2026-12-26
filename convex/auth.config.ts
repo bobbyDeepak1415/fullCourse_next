@@ -3,4 +3,4 @@ import type { AuthConfig } from "convex/server";
 
 export default {
   providers: [getAuthConfigProvider()],
-} satisfies AuthConfig;
+} satisfies AuthConfig; 
