@@ -10,6 +10,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import React from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import z from 'zod'
+import { useRouter } from 'next/navigation'
 
 const LoginPage = () => {
 
@@ -33,12 +34,13 @@ const LoginPage = () => {
         })
       
         if (error) {
-          console.error("Signup failed:", error.message)
+          console.error("login failed:", error.message)
           return
         }
       
-        console.log("Signup successful:", result)
+        console.log("login successfull:", result)
       
+
       }
       
 
