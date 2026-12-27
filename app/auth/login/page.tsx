@@ -1,11 +1,15 @@
+'use client'
+
 import { loginSchema } from '@/app/schemas/auth'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
+import { authClient } from '@/lib/auth-client'
 import { zodResolver } from '@hookform/resolvers/zod'
 import React from 'react'
 import { Controller, useForm } from 'react-hook-form'
+import z from 'zod'
 
 const LoginPage = () => {
 
@@ -21,24 +25,33 @@ const LoginPage = () => {
         }
       })
 
+
+      async function onSubmit(data:z.infer<typeof loginSchema>){
+      const { data: result, error } = await authClient.signIn.email({
+          email: data.email,
+           password: data.password,
+        })
+      
+        if (error) {
+          console.error("Signup failed:", error.message)
+          return
+        }
+      
+        console.log("Signup successful:", result)
+      
+      }
+      
+
   return (
       <Card>
       <CardHeader>
-        <CardTitle>Sign Up</CardTitle>
-        <CardDescription>Create an account to get started</CardDescription>
+        <CardTitle>Login</CardTitle>
+        <CardDescription>Login to get started</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <FieldGroup className='gap-y-4'>
-            <Controller name="name" control={form.control} render={({field,fieldState})=>(
-              <Field>
-                <FieldLabel>Full Name:</FieldLabel>
-                <Input aria-invalid={fieldState.invalid} placeholder='john doe' {...field}/>
-                {fieldState.invalid && (
-                  <FieldError errors={[fieldState.error]}/>
-                )}
-              </Field>
-            )}/>
+          
             <Controller name="email" control={form.control} render={({field,fieldState})=>(
               <Field>
                 <FieldLabel>Email:</FieldLabel>
@@ -57,7 +70,7 @@ const LoginPage = () => {
                 )}
               </Field>
             )}/>
-            <Button type='submit'>Sign Up</Button>
+            <Button type='submit'>Login</Button>
           </FieldGroup>
           
         </form>
