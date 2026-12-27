@@ -1,8 +1,15 @@
+'use client'
+
 import Link from 'next/link'
-import { buttonVariants } from '../ui/button'
+import { Button, buttonVariants } from '../ui/button'
 import { ThemeToggle } from './theme-toggle'
+import { useConvexAuth } from 'convex/react'
+import { authClient } from '@/lib/auth-client'
 
 const Navbar = () => {
+
+  const {isAuthenticated,isLoading}=useConvexAuth()
+
   return (
     <nav className='py-5 flex w-full items-center justify-between'>
       <div className='flex items-center gap-8'>
@@ -19,8 +26,16 @@ const Navbar = () => {
         </div>
       </div>
       <div className='flex items-center gap-2'>
+
+{isLoading ? null :isAuthenticated ? (
+  <Button onClick={()=>authClient.signOut({})}>Log out</Button>
+):(
+<>
 <Link className={buttonVariants()} href='/auth/sign-up'>Sign Up</Link>
 <Link className={buttonVariants({variant:"outline"})} href='/auth/login'>Login</Link>
+</>
+)}
+
 <ThemeToggle/>
       </div>
     </nav>
