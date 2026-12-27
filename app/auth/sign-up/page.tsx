@@ -5,8 +5,10 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
+import { authClient } from '@/lib/auth-client'
 import { zodResolver } from '@hookform/resolvers/zod'
  import { Controller, useForm } from 'react-hook-form'
+import z from 'zod'
 
 const SignUpPage = () => {
 
@@ -21,8 +23,20 @@ resolver:zodResolver(signUpSchema),
     }
   })
 
-function onSubmit(){
-console.log("yooo")
+async function onSubmit(data:z.infer<typeof signUpSchema>){
+const { data: result, error } = await authClient.signUp.email({
+    email: data.email,
+    name: data.name,
+    password: data.password,
+  })
+
+  if (error) {
+    console.error("Signup failed:", error.message)
+    return
+  }
+
+  console.log("Signup successful:", result)
+
 }
 
   return (
