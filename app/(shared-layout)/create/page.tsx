@@ -1,7 +1,10 @@
+'use client'
+
 import { postSchema } from '@/app/schemas/blog'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
 import { zodResolver } from '@hookform/resolvers/zod'
 import React from 'react'
 import { Controller, useForm } from 'react-hook-form'
@@ -47,7 +50,7 @@ const CreateRoute = () => {
               <Controller name="content" control={form.control} render={({field,fieldState})=>(
               <Field>
                 <FieldLabel>Content</FieldLabel>
-                <Input aria-invalid={fieldState.invalid} type='password' placeholder='super cool title' {...field}/>
+                <Textarea aria-invalid={fieldState.invalid}  placeholder='super cool blog content' {...field}/>
                 {fieldState.invalid && (
                   <FieldError errors={[fieldState.error]}/>
                 )}
