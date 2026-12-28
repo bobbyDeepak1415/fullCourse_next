@@ -3,9 +3,9 @@ import React from 'react'
 const CreateRoute = () => {
   return (
     <div className='py-12'>
-      <div>
-        <h1>Create Post</h1>
-        <p>Creat your own blog article...</p>
+      <div className='border-red-700 border text-center mb-12'>
+        <h1 className='text-4xl font-extrabold tracking-tight sm:text-5xl'>Create Post</h1>
+        <p className='text-xl text-muted-foreground pt-4'>Create your own blog article...</p>
       </div>
     </div>
   )
