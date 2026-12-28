@@ -7,12 +7,17 @@ import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field
 import { Input } from '@/components/ui/input'
 import { authClient } from '@/lib/auth-client'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { Loader2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
+import { useTransition } from 'react'
  import { Controller, useForm } from 'react-hook-form'
 import { toast } from 'sonner'
 import z from 'zod'
 
 const SignUpPage = () => {
+
+    const [isPending,startTransition]=useTransition()
+  
 
   const router=useRouter()
 
@@ -27,7 +32,9 @@ resolver:zodResolver(signUpSchema),
     }
   })
 
-async function onSubmit(data:z.infer<typeof signUpSchema>){
+ function onSubmit(data:z.infer<typeof signUpSchema>){
+
+  startTransition(async()=>{
 const { data: result, error } = await authClient.signUp.email({
     email: data.email,
     name: data.name,
@@ -49,6 +56,9 @@ const { data: result, error } = await authClient.signUp.email({
   }
 
   console.log("Signup successful:", result)
+
+  })
+
 
 }
 
@@ -88,7 +98,14 @@ const { data: result, error } = await authClient.signUp.email({
                 )}
               </Field>
             )}/>
-            <Button type='submit'>Sign Up</Button>
+             <Button type='submit' disabled={isPending}>
+              {isPending ? (<>
+              <Loader2 className='size-4'/>
+              <span>Loading...</span>
+              </>):(
+                <span>Sign Up</span>
+              )}
+            </Button>
           </FieldGroup>
           
         </form>
