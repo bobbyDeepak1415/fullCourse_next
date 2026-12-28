@@ -5,10 +5,14 @@ import { Button, buttonVariants } from '../ui/button'
 import { ThemeToggle } from './theme-toggle'
 import { useConvexAuth } from 'convex/react'
 import { authClient } from '@/lib/auth-client'
+import { toast } from 'sonner'
+import { useRouter } from 'next/navigation'
 
 const Navbar = () => {
 
   const {isAuthenticated,isLoading}=useConvexAuth()
+
+  const router=useRouter()
 
   return (
     <nav className='py-5 flex w-full items-center justify-between'>
@@ -27,8 +31,19 @@ const Navbar = () => {
       </div>
       <div className='flex items-center gap-2'>
 
+
 {isLoading ? null :isAuthenticated ? (
-  <Button onClick={()=>authClient.signOut({})}>Log out</Button>
+  <Button onClick={()=>authClient.signOut({
+    fetchOptions:{
+      onSuccess:()=>{
+        toast.success("Logged Out Successfully")
+        router.push("/")
+      },
+      onError:(error)=>{
+        toast.error(error.error.message)
+      }
+    }
+  })}>Log out</Button>
 ):(
 <>
 <Link className={buttonVariants()} href='/auth/sign-up'>Sign Up</Link>
@@ -37,6 +52,7 @@ const Navbar = () => {
 )}
 
 <ThemeToggle/>
+
       </div>
     </nav>
   )

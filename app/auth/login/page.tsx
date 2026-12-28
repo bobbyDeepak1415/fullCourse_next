@@ -7,30 +7,46 @@ import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field
 import { Input } from '@/components/ui/input'
 import { authClient } from '@/lib/auth-client'
 import { zodResolver } from '@hookform/resolvers/zod'
-import React from 'react'
+import React, { useTransition } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import z from 'zod'
 import { useRouter } from 'next/navigation'
+import { toast } from 'sonner'
+import { Loader2 } from 'lucide-react'
 
 const LoginPage = () => {
 
+  const [isPending,startTransition]=useTransition()
+
+  const router=useRouter()
 
     const form =useForm({
     
     resolver:zodResolver(loginSchema),
         defaultValues:{
           email:"",
-          password:"",
+          password:"", 
           
     
         }
       })
 
 
-      async function onSubmit(data:z.infer<typeof loginSchema>){
-      const { data: result, error } = await authClient.signIn.email({
+       function onSubmit(data:z.infer<typeof loginSchema>){
+
+startTransition(async ()=>{
+  const { data: result, error } = await authClient.signIn.email({
           email: data.email,
            password: data.password,
+            fetchOptions:{
+      onSuccess:()=>{
+        toast.success("Logged In Successfully")
+        router.push("/")
+      },
+      onError:(error)=>{
+        toast.error(error.error.message)
+      }
+    }
         })
       
         if (error) {
@@ -39,7 +55,11 @@ const LoginPage = () => {
         }
       
         console.log("login successfull:", result)
-      
+   
+})
+
+
+         
 
       }
       
@@ -72,7 +92,14 @@ const LoginPage = () => {
                 )}
               </Field>
             )}/>
-            <Button type='submit'>Login</Button>
+            <Button type='submit' disabled={isPending}>
+              {isPending ? (<>
+              <Loader2 className='size-4'/>
+              <span>Loading...</span>
+              </>):(
+                <span>LogIn</span>
+              )}
+            </Button>
           </FieldGroup>
           
         </form>
