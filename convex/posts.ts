@@ -15,9 +15,11 @@ if(!user){
 const blogArticle=await ctx.db.insert("posts",{
     body:args.body,
     title:args.title,
-    authorId:"asdfsadf",
+    authorId:user._id,
 
 })
 
+return blogArticle
   },
+
 });

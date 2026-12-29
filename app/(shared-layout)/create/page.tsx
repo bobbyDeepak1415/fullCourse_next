@@ -6,22 +6,35 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
+import { api } from '@/convex/_generated/api'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useMutation } from 'convex/react'
 import React from 'react'
 import { Controller, useForm } from 'react-hook-form'
+import z from 'zod'
 
 const CreateRoute = () => {
+
+  const mutation=useMutation(api.posts.createPost)
 
   const form =useForm({
       
       resolver:zodResolver(postSchema),
           defaultValues:{
-            title:"",
             content:"", 
+            title:"",
              
       
           }
-        })
+        }) 
+
+
+        function onSubmit(values:z.infer<typeof postSchema>){
+mutation({
+  body:values.content,
+  title:values.title
+})
+        }
   
 
   return (
@@ -63,7 +76,7 @@ const CreateRoute = () => {
     </CardContent>
 </Card>
 
-    </div>
+    </div> 
   )
 }
 
