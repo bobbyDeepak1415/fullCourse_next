@@ -1,6 +1,7 @@
 'use client'
 
 import { postSchema } from '@/app/schemas/blog'
+import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
@@ -37,7 +38,7 @@ const CreateRoute = () => {
     </CardHeader>
     <CardContent>
         <form>
-            <FieldGroup>
+            <FieldGroup className='gap-y-4'>
               <Controller name="title" control={form.control} render={({field,fieldState})=>(
               <Field>
                 <FieldLabel>Title</FieldLabel>
@@ -56,6 +57,7 @@ const CreateRoute = () => {
                 )}
               </Field>
             )}/>
+            <Button>Create Post</Button>
             </FieldGroup>
         </form>
     </CardContent>
