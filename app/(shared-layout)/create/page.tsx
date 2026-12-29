@@ -50,7 +50,7 @@ mutation({
 <CardDescription>Create a new blog article</CardDescription>
     </CardHeader>
     <CardContent>
-        <form>
+        <form onSubmit={form.handleSubmit(onSubmit)}>
             <FieldGroup className='gap-y-4'>
               <Controller name="title" control={form.control} render={({field,fieldState})=>(
               <Field>
